@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEPA Interactive Demo — Joint Embedding Predictive Architecture</title>
+  <meta name="description" content="An interactive tutorial on JEPA (Joint Embedding Predictive Architecture) — learn how AI can understand meaning instead of memorizing pixels." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>JEPA<span class="logo-bracket">]</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#demo">Live Demo</a></li>
+      <li><a href="#comparison">Compare</a></li>
+      <li><a href="#applications">Applications</a></li>
+    </ul>
+    <div class="nav-badge">Interactive Tutorial</div>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg">
+    <canvas id="hero-canvas"></canvas>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">Yann LeCun · Meta AI Research · 2022–2024</div>
+    <h1 class="hero-title">
+      Joint Embedding<br/>
+      <span class="gradient-text">Predictive Architecture</span>
+    </h1>
+    <p class="hero-subtitle">
+      AI that learns <strong>meaning</strong>, not pixels.<br/>
+      Understand the world the way a child does — through experience.
+    </p>
+    <div class="hero-buttons">
+      <a href="#demo" class="btn btn-primary">Try the Live Demo</a>
+      <a href="#how-it-works" class="btn btn-ghost">How It Works →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">3×</span><span class="stat-label">faster than MAE</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">82%</span><span class="stat-label">logic accuracy</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">5M</span><span class="stat-label">medical frames</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ── PROBLEM ─────────────────────────────────────────── -->
+<section id="problem" class="section">
+  <div class="container">
+    <div class="section-tag">Chapter 1 — The Problem</div>
+    <h2 class="section-title">Today's AI is a <span class="gradient-text">Parrot</span></h2>
+    <p class="section-subtitle">It repeats what it heard. But it doesn't understand any of it.</p>
+
+    <div class="comparison-cards">
+      <div class="card card-bad">
+        <div class="card-icon">🦜</div>
+        <h3>Current AI (LLMs)</h3>
+        <ul>
+          <li>Predicts the next token</li>
+          <li>No internal world model</li>
+          <li>Hallucinates facts confidently</li>
+          <li>Wastes compute on every pixel</li>
+          <li>Cannot reason about physics</li>
+        </ul>
+        <div class="card-quote">"The sky is blue" — but has no idea what a sky is.</div>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="card card-good">
+        <div class="card-icon">👶</div>
+        <h3>A Toddler (or JEPA)</h3>
+        <ul>
+          <li>Builds a world model from experience</li>
+          <li>Understands cause and effect</li>
+          <li>Learns without labels</li>
+          <li>Focuses on meaning, not details</li>
+          <li>Plans ahead using abstraction</li>
+        </ul>
+        <div class="card-quote">Drops a block → learns about gravity.</div>
+      </div>
+    </div>
+
+    <blockquote class="lecun-quote">
+      <div class="quote-mark">"</div>
+      <p>Current AI systems don't understand the world. They just predict what word comes next. That is fundamentally not intelligence.</p>
+      <cite>— Yann LeCun, Chief AI Scientist, Meta</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ── CAKE DIAGRAM ────────────────────────────────────── -->
+<section id="cake" class="section section-dark">
+  <div class="container">
+    <div class="section-tag">Chapter 2 — LeCun's Vision</div>
+    <h2 class="section-title">The <span class="gradient-text">Learning Cake</span></h2>
+    <p class="section-subtitle">Most AI learning should happen without human labels.</p>
+    <div class="cake-diagram">
+      <div class="cake-layer cake-rl">
+        <div class="cake-label">🍒 Reinforcement Learning</div>
+        <div class="cake-desc">Trial &amp; error — just the cherry on top</div>
+        <div class="cake-percent">~1%</div>
+      </div>
+      <div class="cake-layer cake-sl">
+        <div class="cake-label">🍦 Supervised Learning</div>
+        <div class="cake-desc">Human-labeled data — the thin icing</div>
+        <div class="cake-percent">~5%</div>
+      </div>
+      <div class="cake-layer cake-ssl">
+        <div class="cake-label">🎂 Self-Supervised Learning</div>
+        <div class="cake-desc">The machine watches the world and figures it out — the whole sponge</div>
+        <div class="cake-percent">~94%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ────────────────────────────────────── -->
+<section id="how-it-works" class="section">
+  <div class="container">
+    <div class="section-tag">Chapter 3 — Architecture</div>
+    <h2 class="section-title">How <span class="gradient-text">JEPA</span> Works</h2>
+    <p class="section-subtitle">Three components. One elegant objective: predict meaning, not pixels.</p>
+
+    <div class="arch-diagram" id="arch-diagram">
+      <div class="arch-input">
+        <div class="arch-box input-box">
+          <div class="arch-icon">🖼️</div>
+          <strong>Input Image</strong>
+          <small>Split into patches</small>
+        </div>
+      </div>
+      <div class="arch-flow">
+        <div class="arch-branch">
+          <div class="arch-box encoder-box" id="ctx-encoder">
+            <div class="pulse-ring"></div>
+            <div class="arch-icon">👁️</div>
+            <strong>Context Encoder</strong>
+            <small>Sees the visible patches</small>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-box predictor-box" id="predictor">
+            <div class="pulse-ring"></div>
+            <div class="arch-icon">🧠</div>
+            <strong>Predictor</strong>
+            <small>Guesses the meaning of hidden patches</small>
+          </div>
+        </div>
+        <div class="arch-loss-zone">
+          <div class="loss-label">📏 Minimize distance in embedding space</div>
+          <div class="loss-arrows">
+            <div class="loss-arrow left"></div>
+            <div class="loss-eq">≈</div>
+            <div class="loss-arrow right"></div>
+          </div>
+        </div>
+        <div class="arch-branch">
+          <div class="arch-box target-box" id="target-encoder">
+            <div class="arch-icon">🎯</div>
+            <strong>Target Encoder</strong>
+            <small>Sees the hidden patches (slow teacher)</small>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-box embedding-box">
+            <div class="arch-icon">📊</div>
+            <strong>Target Embedding</strong>
+            <small>The correct "meaning vector"</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card" data-step="1">
+        <div class="step-num">01</div>
+        <h4>Hide Big Chunks</h4>
+        <p>JEPA hides large regions — not random dots. Forces real reasoning about the full scene.</p>
+      </div>
+      <div class="step-card" data-step="2">
+        <div class="step-num">02</div>
+        <h4>Encode Context</h4>
+        <p>The Context Encoder processes visible patches into a rich representation.</p>
+      </div>
+      <div class="step-card" data-step="3">
+        <div class="step-num">03</div>
+        <h4>Predict Meaning</h4>
+        <p>The Predictor outputs <em>what</em> is in the hidden region — not <em>how</em> it looks.</p>
+      </div>
+      <div class="step-card" data-step="4">
+        <div class="step-num">04</div>
+        <h4>Teacher Guides</h4>
+        <p>The slow-updating Target Encoder provides stable ground truth, preventing shortcut learning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LIVE DEMO ───────────────────────────────────────── -->
+<section id="demo" class="section section-dark">
+  <div class="container">
+    <div class="section-tag">Chapter 4 — Interactive Demo</div>
+    <h2 class="section-title">JEPA in <span class="gradient-text">Action</span></h2>
+    <p class="section-subtitle">Draw on the grid to mask regions. JEPA predicts the <em>meaning</em> — not the pixels.</p>
+
+    <div class="demo-wrapper">
+      <div class="demo-panel">
+        <div class="demo-panel-header">
+          <span>Input Image (8×8 patches)</span>
+          <div class="demo-controls">
+            <button id="btn-random" class="demo-btn">🎲 Random Image</button>
+            <button id="btn-clear-mask" class="demo-btn">🗑️ Clear Mask</button>
+          </div>
+        </div>
+        <div class="grid-container">
+          <canvas id="input-grid" width="320" height="320"></canvas>
+          <div class="grid-overlay" id="mask-overlay"></div>
+        </div>
+        <p class="demo-hint">👆 Click patches to mask them</p>
+      </div>
+
+      <div class="demo-panel">
+        <div class="demo-panel-header"><span>Context Encoder Output</span></div>
+        <div class="embedding-vis" id="ctx-embedding-vis">
+          <canvas id="ctx-canvas" width="320" height="160"></canvas>
+        </div>
+        <div class="embedding-label">Visible patch embeddings (feature vectors)</div>
+      </div>
+
+      <div class="demo-panel">
+        <div class="demo-panel-header"><span>JEPA Prediction (Abstract)</span></div>
+        <div class="prediction-box" id="prediction-box">
+          <div class="prediction-loading" id="pred-loading">🔮 Mask some patches to see JEPA predict...</div>
+          <div class="prediction-result" id="pred-result" style="display:none">
+            <div class="pred-tags" id="pred-tags"></div>
+            <div class="pred-confidence" id="pred-confidence"></div>
+            <div class="pred-note">💡 JEPA predicts <strong>meaning</strong>, not pixel colors</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-panel">
+        <div class="demo-panel-header"><span>What MAE Would Do (Old Way)</span></div>
+        <div class="mae-box">
+          <canvas id="mae-canvas" width="320" height="160"></canvas>
+          <div class="mae-note">⚠️ MAE wastes compute trying to draw every pixel of the masked region</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-explainer">
+      <div class="explainer-item">
+        <span class="explainer-icon">🟢</span>
+        <span>Visible patches — context for the encoder</span>
+      </div>
+      <div class="explainer-item">
+        <span class="explainer-icon">🔴</span>
+        <span>Masked patches — JEPA must predict their <em>meaning</em></span>
+      </div>
+      <div class="explainer-item">
+        <span class="explainer-icon">📐</span>
+        <span>JEPA uses position tokens — it always knows <em>where</em> it's looking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARISON ─────────────────────────────────────── -->
+<section id="comparison" class="section">
+  <div class="container">
+    <div class="section-tag">Chapter 5 — Comparison</div>
+    <h2 class="section-title">JEPA vs the <span class="gradient-text">Competition</span></h2>
+
+    <div class="radar-wrapper">
+      <canvas id="radar-chart" width="400" height="400"></canvas>
+      <div class="radar-legend" id="radar-legend"></div>
+    </div>
+
+    <div class="comparison-table-wrapper">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Contrastive</th>
+            <th>Masked Autoencoder</th>
+            <th class="highlight-col">JEPA ✨</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Predicts meaning</td>
+            <td class="no">✗</td>
+            <td class="no">✗</td>
+            <td class="yes highlight-col">✓</td>
+          </tr>
+          <tr>
+            <td>No manual augmentations needed</td>
+            <td class="no">✗</td>
+            <td class="yes">✓</td>
+            <td class="yes highlight-col">✓</td>
+          </tr>
+          <tr>
+            <td>Robust to noise</td>
+            <td class="med">~</td>
+            <td class="no">✗</td>
+            <td class="yes highlight-col">✓</td>
+          </tr>
+          <tr>
+            <td>Efficient training</td>
+            <td class="no">✗</td>
+            <td class="med">~</td>
+            <td class="yes highlight-col">✓</td>
+          </tr>
+          <tr>
+            <td>No collapse risk</td>
+            <td class="med">~</td>
+            <td class="yes">✓</td>
+            <td class="yes highlight-col">✓</td>
+          </tr>
+          <tr>
+            <td>Works on video natively</td>
+            <td class="no">✗</td>
+            <td class="no">✗</td>
+            <td class="yes highlight-col">✓</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── APPLICATIONS ───────────────────────────────────── -->
+<section id="applications" class="section section-dark">
+  <div class="container">
+    <div class="section-tag">Chapter 6 — Applications</div>
+    <h2 class="section-title">The JEPA <span class="gradient-text">Family</span></h2>
+    <p class="section-subtitle">One core idea — many real-world uses.</p>
+
+    <div class="app-grid">
+      <div class="app-card" data-model="I-JEPA">
+        <div class="app-icon">🖼️</div>
+        <h3>I-JEPA</h3>
+        <p class="app-tag">Image Understanding</p>
+        <p>Cuts images into patches, predicts meaning of hidden regions. Beats contrastive methods in 3× less training time.</p>
+        <div class="app-metric"><span>Top-1 Acc.</span><strong>77.3%</strong></div>
+      </div>
+      <div class="app-card" data-model="V-JEPA">
+        <div class="app-icon">🎬</div>
+        <h3>V-JEPA</h3>
+        <p class="app-tag">Video Understanding</p>
+        <p>Treats video as 3D space-time. Predicts what happens next without drawing frames. No labeled data needed.</p>
+        <div class="app-metric"><span>Something-Something v2</span><strong>SOTA</strong></div>
+      </div>
+      <div class="app-card" data-model="MC-JEPA">
+        <div class="app-icon">🚗</div>
+        <h3>MC-JEPA</h3>
+        <p class="app-tag">Motion + Content</p>
+        <p>Splits video into <em>what</em> (content) and <em>how it moves</em> (motion). Powers self-driving and robotics.</p>
+        <div class="app-metric"><span>Motion accuracy</span><strong>↑ 12%</strong></div>
+      </div>
+      <div class="app-card" data-model="US-JEPA">
+        <div class="app-icon">🏥</div>
+        <h3>US-JEPA</h3>
+        <p class="app-tag">Medical Imaging</p>
+        <p>Trained on 5M ultrasound frames. Ignores scan noise. Works with only 1% labeled data. Robust to real-world conditions.</p>
+        <div class="app-metric"><span>Data efficiency</span><strong>10× less</strong></div>
+      </div>
+      <div class="app-card" data-model="JEPA-T">
+        <div class="app-icon">🎨</div>
+        <h3>JEPA-T</h3>
+        <p class="app-tag">Text → Image Generation</p>
+        <p>Generates photorealistic images from text. Works with meaning all the way through — faster than Stable Diffusion.</p>
+        <div class="app-metric"><span>FID Score</span><strong>Competitive</strong></div>
+      </div>
+      <div class="app-card" data-model="Text-JEPA">
+        <div class="app-icon">🧮</div>
+        <h3>Text-JEPA</h3>
+        <p class="app-tag">Logic &amp; Reasoning</p>
+        <p>Converts language to formal logic. Scored 82/100 on reasoning tests vs Gemini 1.5 Flash's 63/100 — at a fraction of the size.</p>
+        <div class="app-metric"><span>vs Gemini Flash</span><strong>82 vs 63</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WORLD MODEL ─────────────────────────────────────── -->
+<section id="world-model" class="section">
+  <div class="container">
+    <div class="section-tag">Chapter 7 — The Big Picture</div>
+    <h2 class="section-title">Building a <span class="gradient-text">World Model</span></h2>
+    <p class="section-subtitle">LeCun's full AGI blueprint — JEPA is the perception layer.</p>
+
+    <div class="world-model-diagram">
+      <div class="wm-node wm-perceive active">
+        <div class="wm-icon">👁️</div>
+        <strong>Perceive</strong>
+        <small>JEPA encodes the world into abstract meaning</small>
+      </div>
+      <div class="wm-arrow">→</div>
+      <div class="wm-node wm-predict">
+        <div class="wm-icon">🔮</div>
+        <strong>Predict</strong>
+        <small>Simulate possible futures in abstract space</small>
+      </div>
+      <div class="wm-arrow">→</div>
+      <div class="wm-node wm-plan">
+        <div class="wm-icon">📋</div>
+        <strong>Plan</strong>
+        <small>Choose the best action sequence</small>
+      </div>
+      <div class="wm-arrow">→</div>
+      <div class="wm-node wm-act">
+        <div class="wm-icon">🤖</div>
+        <strong>Act</strong>
+        <small>Execute and observe the result</small>
+      </div>
+    </div>
+
+    <div class="wm-note">
+      💡 Working in <strong>abstract embedding space</strong> makes planning feasible. Simulating every pixel of the future is impossible — simulating <em>meaning</em> is not.
+    </div>
+  </div>
+</section>
+
+<!-- ── KEY TAKEAWAYS ──────────────────────────────────── -->
+<section id="takeaways" class="section section-dark">
+  <div class="container">
+    <div class="section-tag">Chapter 8 — Summary</div>
+    <h2 class="section-title">Three Things to <span class="gradient-text">Remember</span></h2>
+    <div class="takeaway-grid">
+      <div class="takeaway-card">
+        <div class="takeaway-num">01</div>
+        <h3>Meaning beats pixels</h3>
+        <p>AI should understand <em>what</em> things are — not just what they look like. Stop drawing, start thinking.</p>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-num">02</div>
+        <h3>Understanding beats memorizing</h3>
+        <p>True intelligence means building a model of how the world works — not storing patterns from data.</p>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-num">03</div>
+        <h3>One approach, everywhere</h3>
+        <p>Whether it's medical scans, video, or sentences — learning abstract meaning in a shared space is the universal key.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">[JEPA] Interactive Demo</div>
+      <div class="footer-credits">
+        <p>Presented by <strong>Donia Bahloul &amp; Amin Frikha</strong></p>
+        <p>Based on research by Yann LeCun &amp; Meta AI</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/facebookresearch/ijepa" target="_blank">I-JEPA GitHub →</a>
+        <a href="https://ai.meta.com/blog/v-jepa-yann-lecun-self-supervised-learning/" target="_blank">V-JEPA Blog →</a>
+        <a href="https://arxiv.org/abs/2301.08243" target="_blank">Paper →</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="demo.js"></script>
+</body>
+</html>
